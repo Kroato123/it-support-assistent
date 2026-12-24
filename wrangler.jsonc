@@ -1,0 +1,17 @@
+{
+  // Einstellungen für Cloudflare. Der Name muss gleich sein wie das Projekt bei Cloudflare.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "it-support-assistent",
+  "main": "server/index.js",
+  "compatibility_date": "2026-12-01",
+  // Diese Dateien liefert Cloudflare direkt aus, alles andere geht an den Server.
+  "assets": { "directory": "./webseite" },
+  // Zugang zur KI. Cloudflare regelt das intern, darum gibt es keinen Schlüssel.
+  "ai": { "binding": "AI" },
+  // Höchstens 15 KI-Anfragen pro Minute und Besucher.
+  "ratelimits": [
+    { "name": "BREMSE", "namespace_id": "1001", "simple": { "limit": 15, "period": 60 } }
+  ],
+  // Fehlermeldungen im Cloudflare-Dashboard anzeigen.
+  "observability": { "enabled": true }
+}

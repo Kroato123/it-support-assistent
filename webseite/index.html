@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<title>IT-Helfer Chat</title>
+<meta name="description" content="Demo eines KI-gestützten IT-Helfers für Passwort, Drucker, WLAN, Outlook und langsame Computer.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..112,400..800&display=swap">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<header>
+  <h1>IT-Helfer</h1>
+  <p class="intro">Beschreiben Sie Ihr Problem. Ich frage kurz nach und schlage eine Lösung nach der anderen vor.</p>
+  <ol id="schritte">
+    <li>Problem</li>
+    <li>Rückfragen</li>
+    <li>Lösungen</li>
+    <li id="ende">Abschluss</li>
+  </ol>
+  <p class="demo">Demo: Eine KI versteht Ihre Nachricht. Die Lösungen stammen aus einer festen Liste.</p>
+  <button id="neu" type="button">Neu beginnen</button>
+</header>
+<main>
+  <div id="verlauf" role="log" aria-label="Gespräch" tabindex="0"></div>
+  <form id="formular">
+    <label for="eingabe">Ihre Nachricht</label>
+    <div class="zeile">
+      <input id="eingabe" maxlength="500" autocomplete="off" placeholder="Zum Beispiel: Der Drucker ist offline">
+      <button type="submit">Senden</button>
+    </div>
+    <p class="klein">Bitte keine Passwörter oder persönlichen Daten eingeben. Eine KI bei Cloudflare liest Ihre Nachricht.</p>
+  </form>
+</main>
+<!-- seite.js lädt die anderen Dateien selbst (import) -->
+<script type="module" src="seite.js"></script>
+</body>
+</html>
